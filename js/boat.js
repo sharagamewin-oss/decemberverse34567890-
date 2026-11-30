@@ -39,7 +39,7 @@ export function allBoats() {
 }
 
 // Draw one boat. s = scale, t = time (for glow pulse)
-export function drawBoat(ctx, x, y, b, s, t) {
+export function drawBoat(ctx, x, y, b, s, t, glow = 1) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(s, s);
@@ -47,7 +47,7 @@ export function drawBoat(ctx, x, y, b, s, t) {
   const g = ctx.createRadialGradient(0, -6, 2, 0, -6, 34);
   g.addColorStop(0, b.color + "cc");
   g.addColorStop(1, b.color + "00");
-  ctx.globalAlpha = pulse;
+  ctx.globalAlpha = pulse * glow;
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(0, -6, 34, 0, 7); ctx.fill();
   ctx.globalAlpha = 1;
