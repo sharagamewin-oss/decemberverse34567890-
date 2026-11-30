@@ -47,7 +47,7 @@
       </div>
       <div class="hero-bottom">
         <p class="quote">Somewhere across this endless sea, another soul celebrates the same day as you.</p>
-        <button id="beginBtn" class="btn btn-gold" type="button"><span aria-hidden="true">[</span> BEGIN YOUR JOURNEY <span aria-hidden="true">]</span></button>
+        <button id="beginBtn" class="btn btn-gold" type="button"><span aria-hidden="true">[</span> <span id="beginLabel">BEGIN YOUR JOURNEY</span> <span aria-hidden="true">]</span></button>
         <p class="tagline">One month. Countless stories. Somewhere, someone shares your birthday.</p>
       </div>
     </section>
@@ -89,23 +89,15 @@
     </section>
 
     <section class="view panel" data-route="profile" hidden aria-labelledby="t-profile">
-      <div class="panel-card">
+      <div class="panel-card panel-card--wide">
         <h2 id="t-profile" tabindex="-1">My Profile</h2>
-        <p class="hand">Your name, your boat, your lantern, your story.</p>
-        <p class="notice">Profiles open once the Book of Travellers is ready.</p>
-        <a class="btn btn-ghost" href="#/home">Back to the sea</a>
+        <div id="profileRoot"></div>
       </div>
     </section>
   </main>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="book">
-      <p class="book-kicker">Chapter One</p>
-      <h2 id="modalTitle" class="book-title">The Book of Travellers</h2>
-      <p class="hand">Your name will be written here, in ink that glows like lantern light.</p>
-      <p class="notice">The book is still being bound. Sign-up opens with the next update.</p>
-      <button id="modalClose" class="btn btn-gold" type="button">Back to the sea</button>
-    </div>
+    <div class="book" id="book"></div>
   </div>
 
   <script type="module" src="/src/main.js"></script>
