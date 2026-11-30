@@ -1,5 +1,9 @@
 import './style.css';
 import { createWorld } from './scene.js';
+import { firebaseReady } from './firebase.js';
+import { onUser, loadMe } from './auth.js';
+import { mountBook } from './signup.js';
+import { createProfilePage } from './profile.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -34,17 +38,66 @@ document.addEventListener('click', (e) => {
   if (!nav.contains(e.target)) setNav(false);
 });
 
-/* ---------- Signup modal + journey ---------- */
+/* ---------- Session (who is signed in) ---------- */
+const session = { configured: firebaseReady, status: firebaseReady ? 'loading' : 'out', user: null, me: null, error: null };
+let syncId = 0;
+
+const profilePage = createProfilePage($('#profileRoot'), {
+  openAuth: (mode) => openBook(mode),
+  reload: () => sync(session.user),
+  accountDeleted: () => { location.hash = '#/home'; },
+});
+
+function applySession() {
+  $('#beginLabel').textContent = session.status === 'in' ? 'CONTINUE YOUR JOURNEY' : 'BEGIN YOUR JOURNEY';
+  world?.setLanternColor(session.me?.profile?.lanternColor || '#F5C66A');
+  profilePage.render(session);
+}
+
+async function sync(user) {
+  const id = ++syncId;
+  session.user = user;
+  session.error = null;
+  if (!user) {
+    session.me = null;
+    session.status = 'out';
+    applySession();
+    return;
+  }
+  session.status = 'loading';
+  applySession();
+  try {
+    session.me = await loadMe(user.uid);
+  } catch (err) {
+    console.error(err);
+    session.me = null;
+    session.error = err;
+  }
+  if (id !== syncId) return;
+  session.status = 'in';
+  applySession();
+}
+
+/* ---------- Sign-up / log-in modal + journey ---------- */
 const modal = $('#modal');
+const book = $('#book');
 const beginBtn = $('#beginBtn');
-const modalClose = $('#modalClose');
 let journeying = false;
 
-function openModal() {
+function openBook(mode = 'signup') {
+  mountBook(book, {
+    mode,
+    firebaseReady,
+    close: resetJourney,
+    done: () => {
+      resetJourney();
+      if (location.hash !== '#/profile') location.hash = '#/profile';
+    },
+  });
   modal.hidden = false;
   body.classList.add('modal-open');
-  modalClose.focus();
 }
+
 function resetJourney() {
   const wasOpen = !modal.hidden;
   modal.hidden = true;
@@ -58,11 +111,18 @@ beginBtn.addEventListener('click', () => {
   if (journeying) return;
   journeying = true;
   body.classList.add('is-journeying');
-  if (world) world.beginJourney(openModal);
-  else openModal();
+  const arrive = () => {
+    if (session.status === 'in') location.hash = '#/profile';
+    else openBook('signup');
+  };
+  if (world) world.beginJourney(arrive);
+  else arrive();
 });
-modalClose.addEventListener('click', resetJourney);
-modal.addEventListener('click', (e) => { if (e.target === modal) resetJourney(); });
+
+// Close on backdrop click only when the press AND release both happen on the backdrop.
+let downOnBackdrop = false;
+modal.addEventListener('pointerdown', (e) => { downOnBackdrop = e.target === modal; });
+modal.addEventListener('click', (e) => { if (downOnBackdrop && e.target === modal) resetJourney(); });
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
@@ -98,9 +158,13 @@ function render() {
 
   world?.setView(VIEW_FOR[route] ?? 'far');
   setNav(false);
+  if (route === 'profile') profilePage.render(session);
 
   if (!firstRender) $('.view:not([hidden]) h1, .view:not([hidden]) h2')?.focus({ preventScroll: true });
   firstRender = false;
 }
 window.addEventListener('hashchange', render);
 render();
+
+if (firebaseReady) onUser(sync);
+else applySession();
