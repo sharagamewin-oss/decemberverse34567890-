@@ -1,1 +1,26 @@
-
+:root{--midnight:#070a1f;--deep:#0e1840;--purple:#7c4dff;--pink:#ff5fa2;--silver:#dfe6ff;--fire:#ff9a3c;--ember:#ff5a1f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--midnight);color:var(--silver);font-family:Poppins,sans-serif;overflow-x:hidden}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:linear-gradient(#070a1fee,transparent)}
+h1,h2{font-family:"Cinzel Decorative",serif;letter-spacing:2px}
+h1{font-size:1.05rem}
+nav a{color:var(--silver);text-decoration:none;margin-left:12px;padding:12px 6px;display:inline-block;min-height:44px;font-size:.85rem}
+nav a:hover{color:var(--pink)}
+.page{display:none;min-height:100vh;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.page.active{display:block}
+.page.show{opacity:1;transform:none}
+#sea{display:block;width:100%;height:100vh}
+.tagline{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:.8rem;opacity:.8;pointer-events:none;padding:0 12px}
+.glass{background:rgba(20,28,70,.55);backdrop-filter:blur(8px);border:1px solid rgba(124,77,255,.4);border-radius:16px;box-shadow:0 0 24px rgba(124,77,255,.25);padding:16px}
+.hidden{display:none}
+#info{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:min(90%,320px);text-align:center}
+.form{max-width:420px;margin:80px auto 30px;width:92%;display:flex;flex-direction:column;gap:12px}
+.form h2{text-align:center;font-size:1.2rem}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem}
+label.check{flex-direction:row;align-items:center;gap:8px;min-height:44px}
+input,select{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--purple);background:var(--deep);color:var(--silver);font:inherit}
+input[type=color]{padding:2px}
+input[type=checkbox]{min-height:22px;width:22px}
+.btn{min-height:48px;border:0;border-radius:24px;font:600 1rem Poppins;color:#fff;background:linear-gradient(90deg,var(--purple),var(--pink));cursor:pointer}
+.msg{text-align:center;font-size:.85rem;color:var(--pink);min-height:1.2em}
+@media (prefers-reduced-motion:reduce){.page{transition:none}}
