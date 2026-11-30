@@ -6,21 +6,24 @@
 <title>DECEMBERVERSE</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/phase2.css">
 </head>
 <body>
 <header>
   <h1>DECEMBERVERSE</h1>
   <nav>
     <a href="#/">Sea</a>
-    <a href="#/join">Build my boat</a>
+    <a href="#/join">Build</a>
+    <a href="#/me">Profile</a>
   </nav>
 </header>
 
 <main>
   <section class="page" data-page="sea">
     <canvas id="sea"></canvas>
-    <p class="tagline">Every December soul sails home. Your birthday is your shore.</p>
+    <p class="tagline">Every December soul sails home. Your birthday is your shore.<br>↔ Drag the sea to explore</p>
     <div id="info" class="glass hidden"></div>
+    <a id="land-btn" class="btn fab hidden" href="#/land">🔥 It's your birthday! Tap to land</a>
   </section>
 
   <section class="page" data-page="join">
@@ -40,9 +43,7 @@
         </select>
       </label>
       <label>Colour <input id="f-color" type="color" value="#ff5fa2"></label>
-      <label>Flag
-        <select id="f-flag"></select>
-      </label>
+      <label>Flag <select id="f-flag"></select></label>
       <label>Your wish (max 60 characters)
         <input id="f-wish" maxlength="60" placeholder="I wish...">
       </label>
@@ -50,6 +51,49 @@
       <label class="check"><input id="f-consent" type="checkbox"> I agree to be kind and share no personal details</label>
       <button id="f-go" class="btn">Launch my boat</button>
       <p id="f-msg" class="msg"></p>
+    </div>
+  </section>
+
+  <section class="page" data-page="me">
+    <div class="glass form">
+      <h2>My profile</h2>
+      <p id="me-empty" class="hidden">You have no boat yet. <a href="#/join" style="color:var(--pink)">Build one</a>.</p>
+      <div id="me-box" class="col hidden">
+        <div class="bar"><i id="me-bar"></i></div>
+        <p id="me-days" class="msg" style="color:var(--silver)"></p>
+        <p id="me-shore" style="text-align:center"></p>
+        <label>Display name <input id="m-name" maxlength="20"></label>
+        <label>Your wish <input id="m-wish" maxlength="60"></label>
+        <label>Boat style
+          <select id="m-style">
+            <option value="lantern">Lantern</option>
+            <option value="paper">Paper boat</option>
+            <option value="sail">Tiny sailboat</option>
+          </select>
+        </label>
+        <label>Colour <input id="m-color" type="color"></label>
+        <label>Flag <select id="m-flag"></select></label>
+        <label class="check"><input id="m-show" type="checkbox"> Show my boat to my twins</label>
+        <button id="m-save" class="btn">Save changes</button>
+        <button id="m-land" class="btn hidden">🔥 Watch my landing</button>
+        <button id="m-card" class="btn">Download my Soul Card</button>
+        <button id="m-del" class="btn" style="background:#5a1f3a">Delete my boat</button>
+        <p id="m-msg" class="msg"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="land">
+    <canvas id="land"></canvas>
+    <div id="land-ui">
+      <h2 id="land-title"></h2>
+      <div>
+        <div id="land-btns">
+          <button class="btn" id="bless">💌 Send a blessing to a twin</button>
+          <button class="btn" id="card1">Download my Soul Card</button>
+        </div>
+        <p id="land-msg"></p>
+      </div>
     </div>
   </section>
 </main>
