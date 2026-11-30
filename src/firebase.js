@@ -1,21 +1,23 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDr2kZsS_kMqXYVGT4blszCQrFXknkLgYg",
-  authDomain: "decemberverse-99f38.firebaseapp.com",
-  projectId: "decemberverse-99f38",
-  storageBucket: "decemberverse-99f38.firebasestorage.app",
-  messagingSenderId: "922747008851",
-  appId: "1:922747008851:web:9a25cab41596c21e0393a6",
-  measurementId: "G-5Y0P3E1DL9"
+const env = import.meta.env;
+const config = {
+  apiKey: env.VITE_FIREBASE_API_KEY,
+  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: env.VITE_FIREBASE_APP_ID,
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+export const firebaseReady = Boolean(config.apiKey && config.authDomain && config.projectId && config.appId);
+
+export let auth = null;
+export let db = null;
+if (firebaseReady) {
+  const app = initializeApp(config);
+  auth = getAuth(app);
+  db = getFirestore(app);
+}
