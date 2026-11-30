@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07152D" />
+  <meta name="description" content="One month. Countless stories. Somewhere, someone shares your birthday." />
+  <title>DECEMBERVERSE · A Journey Written in Stars</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- CSS starry fallback (shown only when WebGL is unavailable) -->
+  <div class="fallback" aria-hidden="false">
+    <div class="fallback-stars" aria-hidden="true"></div>
+    <div class="fallback-stars fallback-stars--b" aria-hidden="true"></div>
+    <div class="fallback-moon" aria-hidden="true"></div>
+    <p class="fallback-msg">The 3D sea can't sail on this device, so here is the painted night sky instead. Everything else still works.</p>
+  </div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#/home" aria-label="Decemberverse home"><span aria-hidden="true">✦</span> Decemberverse</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Open navigation">
+      <span class="moon" aria-hidden="true"></span>
+    </button>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="navlinks">
+        <li><a href="#/home" data-route="home">Home</a></li>
+        <li><a href="#/boat" data-route="boat">My Boat</a></li>
+        <li><a href="#/wishes" data-route="wishes">Wish Lanterns</a></li>
+        <li><a href="#/twin" data-route="twin">Find My Twin</a></li>
+        <li><a href="#/map" data-route="map">Star Map</a></li>
+        <li><a href="#/profile" data-route="profile">My Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view hero" data-route="home" aria-labelledby="heroTitle">
+      <div class="hero-top">
+        <h1 id="heroTitle" class="title" tabindex="-1">DECEMBERVERSE</h1>
+        <p class="subtitle">A JOURNEY WRITTEN IN STARS</p>
+      </div>
+      <div class="hero-bottom">
+        <p class="quote">Somewhere across this endless sea, another soul celebrates the same day as you.</p>
+        <button id="beginBtn" class="btn btn-gold" type="button"><span aria-hidden="true">[</span> BEGIN YOUR JOURNEY <span aria-hidden="true">]</span></button>
+        <p class="tagline">One month. Countless stories. Somewhere, someone shares your birthday.</p>
+      </div>
+    </section>
+
+    <section class="view panel" data-route="boat" hidden aria-labelledby="t-boat">
+      <div class="panel-card">
+        <h2 id="t-boat" tabindex="-1">My Boat</h2>
+        <p class="hand">Name your boat, colour its lantern and count the nights until your birthday.</p>
+        <p class="notice">This harbour is still being built. It opens with the next update.</p>
+        <a class="btn btn-ghost" href="#/home">Back to the sea</a>
+      </div>
+    </section>
+
+    <section class="view panel" data-route="wishes" hidden aria-labelledby="t-wishes">
+      <div class="panel-card">
+        <h2 id="t-wishes" tabindex="-1">Wish Lanterns</h2>
+        <p class="hand">Write a wish, light a lantern and watch it rise into the night sky.</p>
+        <p class="notice">The lantern-makers are still at work. This opens with the next update.</p>
+        <a class="btn btn-ghost" href="#/home">Back to the sea</a>
+      </div>
+    </section>
+
+    <section class="view panel" data-route="twin" hidden aria-labelledby="t-twin">
+      <div class="panel-card">
+        <h2 id="t-twin" tabindex="-1">Find My Twin</h2>
+        <p class="hand">Somewhere across this sea, someone shares your birthday.</p>
+        <p class="notice">The stars are still aligning. This opens with the next update.</p>
+        <a class="btn btn-ghost" href="#/home">Back to the sea</a>
+      </div>
+    </section>
+
+    <section class="view panel" data-route="map" hidden aria-labelledby="t-map">
+      <div class="panel-card">
+        <h2 id="t-map" tabindex="-1">Star Map</h2>
+        <p class="hand">Every member is a star. Every birthday, a constellation.</p>
+        <p class="notice">The sky is still being charted. Real member counts will appear here once members join.</p>
+        <a class="btn btn-ghost" href="#/home">Back to the sea</a>
+      </div>
+    </section>
+
+    <section class="view panel" data-route="profile" hidden aria-labelledby="t-profile">
+      <div class="panel-card">
+        <h2 id="t-profile" tabindex="-1">My Profile</h2>
+        <p class="hand">Your name, your boat, your lantern, your story.</p>
+        <p class="notice">Profiles open once the Book of Travellers is ready.</p>
+        <a class="btn btn-ghost" href="#/home">Back to the sea</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="book">
+      <p class="book-kicker">Chapter One</p>
+      <h2 id="modalTitle" class="book-title">The Book of Travellers</h2>
+      <p class="hand">Your name will be written here, in ink that glows like lantern light.</p>
+      <p class="notice">The book is still being bound. Sign-up opens with the next update.</p>
+      <button id="modalClose" class="btn btn-gold" type="button">Back to the sea</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
